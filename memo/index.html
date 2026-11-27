@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e8">
+  <meta name="description" content="端末内にすぐ書き留められる、シンプルなメモ帳です。">
+  <title>メモ帳</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar" aria-label="メモ一覧">
+      <header class="brand-row">
+        <a class="brand" href="./" aria-label="メモ帳の先頭へ">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>メモ帳</span>
+        </a>
+        <button class="icon-button mobile-new" type="button" data-new-note aria-label="新しいメモを作成">＋</button>
+      </header>
+
+      <button class="new-note-button" type="button" data-new-note>
+        <span aria-hidden="true">＋</span>
+        新しいメモ
+        <kbd>Ctrl N</kbd>
+      </button>
+
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <span class="sr-only">メモを検索</span>
+        <input id="search-input" type="search" placeholder="メモを検索" autocomplete="off">
+      </label>
+
+      <div class="list-heading">
+        <span>すべてのメモ</span>
+        <span id="note-count" aria-live="polite"></span>
+      </div>
+
+      <div id="notes-list" class="notes-list"></div>
+      <p id="no-results" class="no-results" hidden>一致するメモはありません。</p>
+
+      <footer class="sidebar-footer">
+        <span class="status-dot" aria-hidden="true"></span>
+        この端末に保存されます
+      </footer>
+    </aside>
+
+    <section class="editor-panel" aria-label="メモ編集">
+      <header class="editor-toolbar">
+        <p id="save-status" class="save-status" aria-live="polite">保存済み</p>
+        <div class="toolbar-actions">
+          <button id="delete-button" class="text-button danger" type="button">削除</button>
+        </div>
+      </header>
+
+      <div id="editor" class="editor">
+        <label class="sr-only" for="note-title">タイトル</label>
+        <input id="note-title" class="title-input" type="text" placeholder="タイトル" maxlength="120" autocomplete="off">
+        <p id="edited-date" class="edited-date"></p>
+        <label class="sr-only" for="note-body">メモ本文</label>
+        <textarea id="note-body" class="body-input" placeholder="ここに書き始める…" spellcheck="true"></textarea>
+      </div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <div class="empty-symbol" aria-hidden="true">✎</div>
+        <h1>思いついたことを書き留めよう</h1>
+        <p>新しいメモを作成すると、入力内容はこの端末に自動で保存されます。</p>
+        <button class="new-note-button empty-new" type="button" data-new-note>
+          <span aria-hidden="true">＋</span>
+          最初のメモを作る
+        </button>
+      </div>
+
+      <footer class="editor-footer">
+        <span id="character-count">0文字</span>
+        <span><kbd>Ctrl S</kbd> で保存</span>
+      </footer>
+    </section>
+  </main>
+
+  <template id="note-item-template">
+    <button class="note-item" type="button">
+      <span class="note-item-title"></span>
+      <span class="note-item-preview"></span>
+      <span class="note-item-date"></span>
+    </button>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

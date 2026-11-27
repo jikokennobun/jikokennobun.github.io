@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>論理体系の小さな標本室 — 含意と帰結関係 | 渋谷伊織</title>
+  <meta name="description" content="直観主義論理の含意断片，様相論理Kの局所・大域帰結，Abelian logicの含意断片，MV代数上の真理度保存論理を眺める試作ノート。">
+  <link rel="icon" href="../assets/images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="study.css">
+</head>
+<body>
+<div class="wrap">
+  <p><a href="./">← 内包的な人ノ邨・渋谷伊織のページ</a></p>
+  <header class="article-header">
+    <p class="kicker">論理についてのノート / 01</p>
+    <h1>論理体系の小さな標本室<br>含意と帰結関係を眺める</h1>
+    <p class="byline">渋谷伊織 · <time datetime="2026-10-13">2026年10月13日</time> · 試作</p>
+  </header>
+  <main class="article-body">
+    <section aria-label="はじめに">
+      <p>論理体系の名前を並べるだけでは，違いがよく見えない．古典論理，直観主義論理，様相論理，……と続けてみても，それぞれの体系で何を残し，何を変えたのかが気になる．</p>
+      <p>ここでは，よく知られた体系を足場にして，少し奥の例まで歩いてみる．見たいのは，含意の振る舞いと，前提から結論へ進む帰結関係である．Leibniz 階層は，その違いを読むための一つの地図になる．</p>
+      <p>以下の分類では，同じ名前の論理でも，言語と帰結関係を指定する．代数化可能性については Blok–Pigozzi の意味で用いる．文献中の結果と，ここで計算してみる小さな例を分けて記しておく．</p>
+    </section>
+    <nav aria-label="記事の目次">
+      <a href="#familiar">古典・直観主義</a><a href="#implication">含意断片</a><a href="#modal">様相論理 K</a><a href="#abelian">Abelian logic</a><a href="#degrees">真理度の保存</a><a href="#references">文献</a>
+    </nav>
+    <section id="familiar">
+      <h2>1．古典命題論理と直観主義命題論理</h2>
+      <p>まずは馴染みのある二つから．通常の命題言語での古典命題論理には Boolean 代数，直観主義命題論理には Heyting 代数が，同値な代数的意味論として対応する．どちらも strongly algebraizable である．<a href="#ref1">[1, §3.3]</a></p>
+      <p>この分類は排中律の有無を区別するものではない．異なる論理が同じ階層に入ることもある．階層だけを見て体系の細部まで分かったつもりになるのは，少し早い．</p>
+    </section>
+    <section id="implication">
+      <h2>2．直観主義論理から含意だけを残す</h2>
+      <p>言語を {→} に絞り，直観主義命題論理の帰結関係をその言語に制限する．この含意断片も strongly algebraizable であり，対応する代数は Hilbert 代数と呼ばれる．<a href="#ref1">[1, §3.3]</a></p>
+      <p>「含意だけ」と聞くと，何も起きなくなりそうだが，そうでもない．たとえば Peirce の式</p>
+      <p class="formula">((p → q) → p) → p</p>
+      <p>は古典論理では妥当だが，直観主義論理では妥当でない．小さな Heyting 代数で確かめてみる．三元の鎖 0 &lt; a &lt; 1 において，含意を x → y = 1（x ≤ y のとき），x → y = y（x &gt; y のとき）と定める．p = a，q = 0 と置くと，</p>
+      <p class="formula">p → q = 0，(p → q) → p = 1，<br>((p → q) → p) → p = a ≠ 1．</p>
+      <p>反例はこれで足りる．∧ や ∨ を使わなくても，含意の内部に古典と直観主義の差が残っている．</p>
+    </section>
+    <section id="modal">
+      <h2>3．様相論理 K：同じ定理，異なる帰結</h2>
+      <p>K の Kripke 意味論を，任意の到達可能性関係を持つフレーム上で考える．局所帰結では，一つの世界で前提がすべて成り立つとき，その世界で結論が成り立つことを要求する．大域帰結では，モデルのすべての世界で前提が成り立つとき，すべての世界で結論が成り立つことを要求する．</p>
+      <p>この違いは，p から □p を導けるかどうかに現れる．局所帰結では導けない．wRv という二世界のモデルを取り，p を w で真，v で偽にすれば，w で p は真だが □p は偽になる．一方，大域帰結では，p が全世界で真なら □p も全世界で真なので，この推論は成り立つ．</p>
+      <p>前提が空なら，両者の定理集合は一致する．それでも帰結関係は異なる．AAL の視点では，K の局所帰結は protoalgebraic だが algebraizable ではなく，大域帰結は strongly algebraizable である．<a href="#ref1">[1, §1.3, §3.3]</a></p>
+      <p>したがって，「K はどの階層か」という問いには，どちらの帰結関係か，という続きを付けたい．</p>
+    </section>
+    <section id="abelian">
+      <h2>4．Abelian logic の含意断片</h2>
+      <p>含意断片の話をもう一つ．Butchart と Rogerson は，Abelian logic の含意断片について，定理集合に対する Abelian 群の意味論が，そのまま帰結関係の意味論にはならないことを示している．この帰結関係は，Blok–Pigozzi の意味では algebraizable でない．<a href="#ref2">[2]</a></p>
+      <p>さらに，同じ言語，同じ定理集合を持つ帰結関係の拡張で，Abelian 群を同値な代数的意味論とする algebraizable な論理が得られる．元の含意断片には order-algebraizable という別の性質があるが，これは通常の algebraizable と同じ条件ではない．<a href="#ref2">[2]</a></p>
+      <p>ここで紹介しているのは論文の結果であり，証明は省く．それでも，「定理が全部一致する」だけでは代数化可能性まで決まらない，という点は覚えておきたい．体系の輪郭は，前提を置いたところから見え始める．</p>
+    </section>
+    <section id="degrees">
+      <h2>5．MV 代数上で，真理度そのものを保存する</h2>
+      <p>最後に，値 1 の保存から，真理度の下限の保存へと条件を変えてみる．有限で空でない前提集合 Γ に対して，すべての MV 代数 A と評価 v について，次を要求する帰結関係を考える．空の前提では，結論が常に 1 となることを要求する．</p>
+      <p class="formula">真理保存：すべての γ ∈ Γ で v(γ) = 1 なら，v(φ) = 1．<br>真理度保存：⋀<sub>γ∈Γ</sub> v(γ) ≤ v(φ)．</p>
+      <p>無限の前提集合については，有限部分集合から導ける場合に帰結が成り立つものとする．MV 代数全体に対する真理保存論理は algebraizable だが，真理度保存論理は non-protoalgebraic である．<a href="#ref3">[3, §2, §4, Theorem 4.9 の後の帰結1]</a></p>
+      <p>何が変わるのか，標準 MV 代数 [0,1] で計算する．Łukasiewicz 含意を x → y = min(1, 1 − x + y) とすると，</p>
+      <p class="formula">v(p) = 0.8，v(q) = 0.6 のとき，v(p → q) = 0.8．</p>
+      <p>前提 p と p → q の値はどちらも 0.8 だが，結論 q は 0.6 である．したがって，この真理度保存論理では通常の modus ponens は成立しない．真理保存の場合には，p と p → q がともに 1 なら q も 1 になるので，同じ推論は成立する．</p>
+      <p>代数を変えたわけではない．前提から結論へ何を保存するのかを変えただけで，論理の性質が変わる．この種の例は，帰結関係を明示する理由をよく教えてくれる．</p>
+    </section>
+    <section id="map">
+      <h2>今回の標本を並べておく</h2>
+      <div class="table-wrap"><table>
+        <caption>本文で取り上げた言語・帰結関係に対する分類</caption>
+        <thead><tr><th scope="col">論理</th><th scope="col">本文で確認した位置・性質</th></tr></thead>
+        <tbody>
+          <tr><td>古典・直観主義命題論理</td><td>Strongly algebraizable [1]</td></tr>
+          <tr><td>直観主義命題論理の {→} 断片</td><td>Strongly algebraizable [1]</td></tr>
+          <tr><td>K の局所帰結</td><td>Protoalgebraic，非 algebraizable [1]</td></tr>
+          <tr><td>K の大域帰結</td><td>Strongly algebraizable [1]</td></tr>
+          <tr><td>Abelian logic の含意断片</td><td>非 algebraizable，order-algebraizable [2]</td></tr>
+          <tr><td>MV 代数上の真理度保存論理</td><td>Non-protoalgebraic [3]</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:18px">Strongly algebraizable な論理は algebraizable，equivalential，protoalgebraic でもある．この表は排他的な仕分けではない．また，equivalential だが algebraizable でない例など，階層のすべての境界を埋める記事にもなっていない．</p>
+      <p>今回は，帰結関係を変えることと，言語を絞ることを中心に例を選んだ．次には，同値性を表す式がどこまで働くかを，具体的なモデルと一緒に見てみたい．</p>
+    </section>
+    <section id="references">
+      <h2>文献と，続きを読む場所</h2>
+      <ol class="references">
+        <li id="ref1">J. M. Font, R. Jansana, D. Pigozzi, <a href="https://www.uni-log.org/SurveyAAL.pdf"><cite>A Survey of Abstract Algebraic Logic</cite></a>, Studia Logica 74 (2003), 13–97. 特に §1.3, §3.3–3.4．</li>
+        <li id="ref2">S. Butchart, S. Rogerson, <a href="https://research.monash.edu/en/publications/on-the-algebraizability-of-the-implicational-fragment-of-abelian-"><cite>On the algebraizability of the implicational fragment of Abelian logic</cite></a>, Studia Logica 102 (2014), 981–1001. <a href="https://doi.org/10.1007/s11225-013-9515-2">DOI</a>．ここでは著者所属機関の書誌ページに掲載された要旨で確認できる結果を紹介した．</li>
+        <li id="ref3">F. Bou, F. Esteva, J. M. Font, A. Gil, L. Godo, A. Torrens, V. Verdú, <a href="https://arxiv.org/abs/0803.1648"><cite>Logics preserving degrees of truth from varieties of residuated lattices</cite></a>. <a href="https://arxiv.org/pdf/0803.1648">公開原稿</a>の §2 と §4 を参照．</li>
+      </ol>
+    </section>
+  </main>
+  <footer><a href="./">← 渋谷伊織のページへ</a> · 論理体系の小さな標本室</footer>
+</div>
+</body>
+</html>
